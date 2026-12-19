@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081321">
+<title>PhishGuard AI | Security Console</title>
+<style>
+:root{--bg:#081321;--panel:#101f32;--panel2:#142840;--line:rgba(157,184,214,.14);--text:#edf5ff;--muted:#91a5bd;--cyan:#58d9ff;--mint:#58e0b4;--red:#ff7187;--amber:#ffc66d;--shadow:0 18px 55px rgba(0,0,0,.22)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,rgba(35,130,170,.15),transparent 35%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}[hidden]{display:none!important}
+.sidebar{position:fixed;inset:0 auto 0 0;width:248px;padding:24px 16px;background:rgba(10,24,40,.97);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;overflow-y:auto}.brand{display:flex;align-items:center;gap:12px;padding:0 9px 27px}.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,rgba(88,217,255,.2),rgba(88,224,180,.12));border:1px solid rgba(88,217,255,.28);font-size:22px}.brand-name{font-weight:850;font-size:16px}.brand-sub{color:var(--muted);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;margin-top:3px}.nav-label{padding:13px 11px 8px;color:#647d98;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#aebfd2;text-align:left;font-size:13px;font-weight:650}.nav button:hover{background:rgba(88,217,255,.06);color:var(--text)}.nav button.active{background:rgba(88,217,255,.1);border-color:rgba(88,217,255,.18);color:var(--cyan)}.nav-icon{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;padding:15px 11px 4px}.status-mini{padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}.status-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mint);font-weight:750}.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(88,224,180,.1)}.status-mini p{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.main{margin-left:248px;min-height:100vh}.topbar{height:74px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 36px;background:rgba(8,19,33,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.crumb{color:var(--muted);font-size:12px}.crumb strong{color:var(--text);font-size:13px}.top-actions{display:flex;align-items:center;gap:10px}.system-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(88,224,180,.2);background:rgba(88,224,180,.06);color:var(--mint);font-size:11px;font-weight:750}.avatar{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#1b3650;color:var(--cyan);font-weight:800}.content{width:min(1320px,100%);margin:auto;padding:32px 36px 55px}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}.page-head h1{margin:8px 0 7px;font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px}.page-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,rgba(18,36,57,.97),rgba(13,28,45,.97));border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:20px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:110px;height:110px;right:-35px;top:-42px;border-radius:50%;background:var(--glow,rgba(88,217,255,.09))}.stat-label{color:var(--muted);font-size:12px;position:relative;z-index:1}.stat-value{font-size:34px;font-weight:850;letter-spacing:-1px;margin-top:10px;position:relative;z-index:1}.stat.total{--glow:rgba(88,217,255,.12)}.stat.safe{--glow:rgba(88,224,180,.12)}.stat.danger{--glow:rgba(255,113,135,.12)}.stat.safe .stat-value{color:var(--mint)}.stat.danger .stat-value{color:var(--red)}.two-col{grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr)}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.card-pad{padding:23px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.card-title h2{font-size:16px;margin:0;letter-spacing:-.25px}.card-desc{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 18px}.tag{padding:6px 9px;border-radius:8px;background:rgba(88,217,255,.08);color:var(--cyan);font-size:9px;font-weight:850;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.scanner-card{padding:25px}.input-row{display:flex;gap:10px;margin-top:20px}.url-input,.search-input{width:100%;min-width:0;padding:14px 15px;color:var(--text);background:#091625;border:1px solid rgba(145,165,189,.22);border-radius:10px;font-size:13px}.url-input::placeholder,.search-input::placeholder{color:#60758d}.url-input:focus,.search-input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(88,217,255,.08)}.primary{padding:0 20px;min-height:47px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--cyan),var(--mint));color:#04151e;font-weight:850;font-size:12px;white-space:nowrap}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.primary:disabled{opacity:.6;cursor:wait;transform:none}.hint{font-size:10px;color:#71869e;margin:11px 0 0;line-height:1.6}.result{display:none;margin-top:18px;padding:17px;border:1px solid var(--line);border-radius:13px;background:rgba(5,15,27,.55)}.result.visible{display:block}.result.safe{
+    border-color:rgba(34,201,151,.5);
+    background:rgba(34,201,151,.07);
+}
+
+.result.suspicious{
+    border-color:rgba(255,181,71,.55);
+    background:rgba(255,181,71,.07);
+}
+
+.result.danger{
+    border-color:rgba(255,82,104,.55);
+    background:rgba(255,82,104,.07);
+}
+
+.result.error{
+    border-color:rgba(255,198,109,.45);
+}.result-message{font-size:14px;font-weight:850;line-height:1.6;overflow-wrap:anywhere}.result.safe .result-message{
+    color:#22c997;
+}
+
+.result.suspicious .result-message{
+    color:#ffb547;
+}
+
+.result.danger .result-message{
+    color:#ff5268;
+}
+
+.result.error .result-message{
+    color:var(--amber);
+}.result-note{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.quick-list{display:grid;gap:12px}.quick-item{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(5,15,27,.32)}.quick-icon{width:32px;height:32px;flex:0 0 auto;display:grid;place-items:center;border-radius:9px;background:rgba(88,217,255,.09);font-size:15px}.quick-item strong{display:block;font-size:11px;margin:1px 0 4px}.quick-item span{display:block;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}.section-gap{margin-top:18px}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{padding:19px}.feature .emoji{font-size:21px}.feature h3{font-size:13px;margin:12px 0 6px}.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.table-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 13px}.search-input{max-width:380px;padding:11px 13px;font-size:12px}.actions,.filters{display:flex;gap:8px;flex-wrap:wrap}.small-btn,.filter-btn{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#172b42;color:#c5d5e7;font-size:10px;font-weight:800}.small-btn:hover,.filter-btn:hover{border-color:rgba(88,217,255,.45);color:var(--cyan)}.small-btn.danger-btn{color:#ff9aaa}.filter-btn.active{color:var(--cyan);border-color:rgba(88,217,255,.35);background:rgba(88,217,255,.09)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.history-table{width:100%;min-width:760px;border-collapse:collapse;text-align:left}.history-table th{padding:13px;color:#9bb4ce;background:#142a42;font-size:9px;letter-spacing:1px;text-transform:uppercase}.history-table td{padding:13px;color:#d7e4f2;border-top:1px solid var(--line);font-size:11px;line-height:1.5}.history-table td:first-child{max-width:300px;overflow-wrap:anywhere}.history-table tbody tr:hover{background:rgba(88,217,255,.035)}.danger-text {
+    color: #ff5268 !important;
+    font-weight: 800;
+}
+
+.suspicious-text {
+    color: #ffb547 !important;
+    font-weight: 800;
+}
+
+.safe-text {
+    color: #22c997 !important;
+    font-weight: 800;
+}.empty-cell{text-align:center;color:var(--muted)!important;padding:26px!important}.type-pill{display:inline-block;padding:5px 8px;border-radius:7px;background:rgba(88,217,255,.09);color:var(--cyan);font-size:9px;font-weight:800;letter-spacing:.6px}.type-pill.email{background:rgba(88,224,180,.09);color:var(--mint)}
+.xray-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.xray-item{display:flex;gap:10px;padding:13px;background:rgba(5,15,27,.42);border:1px solid var(--line);border-radius:11px}.dot{width:8px;height:8px;flex:0 0 auto;margin-top:5px;border-radius:50%;background:var(--mint)}.xray-item.warn .dot{background:var(--red)}.xray-item strong{display:block;font-size:11px;margin-bottom:4px}.xray-item span{display:block;color:var(--muted);font-size:10px;line-height:1.55}.empty-state{padding:22px;border:1px dashed rgba(145,165,189,.25);border-radius:12px;color:#8195ac;text-align:center;font-size:11px;line-height:1.6}.progress-track{height:8px;border-radius:99px;background:#20364c;overflow:hidden;margin-top:8px}.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--mint));width:0}.metric{margin:15px 0}.metric-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.metric-head strong{color:var(--text)}.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tip{padding:19px}.tip-num{color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:1px}.tip h3{font-size:13px;margin:9px 0 6px}.tip p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}.notice{padding:15px 17px;border-radius:12px;border:1px solid rgba(255,198,109,.22);background:rgba(255,198,109,.055);color:#e6c995;font-size:11px;line-height:1.65}.explanation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.explanation-item{padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(5,15,27,.38)}.explanation-item strong{display:block;font-size:11px;margin-bottom:6px}.explanation-item span{display:block;color:var(--muted);font-size:11px;line-height:1.6;overflow-wrap:anywhere}.explanation-list{margin:0;padding-left:18px;color:#cbd9e8;font-size:11px;line-height:1.8}.explanation-list li+li{margin-top:4px}.recommendation-box{margin-top:13px;padding:14px;border:1px solid rgba(88,217,255,.2);border-radius:11px;background:rgba(88,217,255,.055);color:#c8e8f2;font-size:11px;line-height:1.7}.meter-panel{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px;margin-top:16px;background:rgba(20,40,64,.65);border-radius:15px}.risk-meter{width:116px;height:116px;min-width:116px;border-radius:50%;display:grid;place-items:center}.risk-inner{width:91px;height:91px;border-radius:50%;background:#101f32;display:flex;flex-direction:column;align-items:center;justify-content:center}.risk-inner strong{font-size:22px}.risk-inner small{color:#a9bbd0;font-size:9px}.activity-row{display:flex;align-items:flex-start;gap:12px;padding:13px;border-bottom:1px solid var(--line)}.activity-row:last-child{border-bottom:0}.activity-main{min-width:0;flex:1}.activity-main strong{display:block;font-size:11px;overflow-wrap:anywhere}.activity-main span{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.5}.activity-score{font-size:11px;font-weight:850;white-space:nowrap}
+footer{padding:25px 0 0;color:#647d98;font-size:10px;text-align:center}.mobile-menu{display:none;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.content{padding:27px 22px}.topbar{padding:0 22px}}
+@media(max-width:500px){.sidebar{width:250px;transform:translateX(-100%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{height:64px;padding:0 15px}.content{padding:23px 15px 40px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:26px}.stat-label{font-size:10px}.feature-grid,.three-col{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.input-row{flex-direction:column}.primary{min-height:46px}.xray-list,.tips-grid,.explanation-grid{grid-template-columns:1fr}.system-pill{font-size:0;padding:9px}.system-pill .pulse{margin:0}}
+/* Welcome */
+.welcome-screen{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 78% 34%,rgba(45,170,196,.18),transparent 27%),radial-gradient(circle at 15% 85%,rgba(47,207,165,.10),transparent 25%),#071321}.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;border:1px solid rgba(88,217,255,.10);border-radius:50%;pointer-events:none}.welcome-screen:before{width:620px;height:620px;right:-190px;top:80px}.welcome-screen:after{width:460px;height:460px;right:-110px;top:160px}.welcome-nav{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,90px);border-bottom:1px solid rgba(157,184,214,.12);position:relative;z-index:2}.welcome-brand{display:flex;align-items:center;gap:12px}.welcome-brand-icon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(88,217,255,.22),rgba(88,224,180,.12));border:1px solid rgba(88,217,255,.3);font-size:23px}.welcome-brand strong{display:block;font-size:17px}.welcome-brand small{display:block;margin-top:3px;color:#8da5bd;font-size:9px;letter-spacing:1.7px;text-transform:uppercase}.welcome-nav-note{display:flex;align-items:center;gap:9px;color:#9cb1c8;font-size:11px}.welcome-nav-note i{width:7px;height:7px;border-radius:50%;background:#58e0b4;box-shadow:0 0 0 5px rgba(88,224,180,.1)}.welcome-main{width:min(1240px,calc(100% - 44px));margin:auto;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:35px;padding:65px 0 58px;position:relative;z-index:1}.welcome-kicker{display:inline-flex;padding:9px 13px;border:1px solid rgba(88,217,255,.22);border-radius:99px;background:rgba(88,217,255,.06);color:#72dfff;font-size:10px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}.welcome-copy h1{font-size:clamp(42px,5.8vw,76px);line-height:1.02;letter-spacing:-3.2px;margin:24px 0 18px}.welcome-copy h1 span{background:linear-gradient(95deg,#58d9ff,#68efbd);color:transparent;background-clip:text;-webkit-background-clip:text}.welcome-copy>p{max-width:560px;color:#9aadc2;font-size:15px;line-height:1.85;margin:0}.welcome-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:31px}.get-started{min-height:53px;padding:0 23px;border:0;border-radius:12px;background:linear-gradient(100deg,#58d9ff,#58e0b4);color:#04151e;font-weight:900;font-size:13px;box-shadow:0 12px 35px rgba(65,211,197,.18)}.get-started:hover{transform:translateY(-3px)}.welcome-secondary{color:#c5d5e7;text-decoration:none;font-size:12px;font-weight:750;padding:14px 8px}.welcome-trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px;color:#8298b0;font-size:10px}.welcome-trust b{color:#58e0b4;font-size:13px}.welcome-visual{min-height:440px;display:grid;place-items:center;position:relative}.cyber-orbit{width:min(100%,480px);aspect-ratio:1;position:relative;display:grid;place-items:center}.orbit-ring{position:absolute;border:1px solid rgba(88,217,255,.17);border-radius:50%;inset:7%;animation:orbitPulse 5s ease-in-out infinite}.orbit-ring.r2{inset:17%;border-color:rgba(88,224,180,.18);animation-delay:1s}.orbit-ring.r3{inset:27%;border-style:dashed;border-color:rgba(88,217,255,.20);animation:spin 35s linear infinite}@keyframes orbitPulse{50%{transform:scale(1.035);opacity:.55}}@keyframes spin{to{transform:rotate(360deg)}}.shield-art{width:55%;max-width:260px;filter:drop-shadow(0 0 35px rgba(65,213,220,.22));position:relative;z-index:2}.float-card{position:absolute;z-index:3;padding:13px 15px;border-radius:13px;background:rgba(15,34,54,.92);border:1px solid rgba(150,190,218,.2);box-shadow:0 16px 40px rgba(0,0,0,.28)}.float-card strong{display:block;font-size:11px}.float-card small{display:block;color:#91a5bd;font-size:9px;margin-top:5px}.float-card.one{top:12%;left:0}.float-card.two{right:-1%;bottom:19%}.welcome-bottom{position:relative;z-index:1;padding:0 22px 25px;text-align:center;color:#607890;font-size:10px}@media(max-width:850px){.welcome-main{grid-template-columns:1fr;gap:5px;padding:55px 0 35px}.welcome-copy{text-align:center}.welcome-copy>p{margin:auto}.welcome-actions,.welcome-trust{justify-content:center}.welcome-visual{min-height:350px}.cyber-orbit{max-width:390px}}@media(max-width:520px){.welcome-nav{height:70px;padding:0 18px}.welcome-nav-note{font-size:0}.welcome-main{width:calc(100% - 34px);padding-top:42px}.welcome-copy h1{font-size:43px;letter-spacing:-2px}.welcome-copy>p{font-size:13px}.welcome-visual{min-height:300px}}
+.logout-form {
+    margin-top: 20px;
+    padding: 0 12px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 100, 100, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 80, 80, 0.08);
+    color: #ff8585;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-button:hover {
+    background: rgba(255, 80, 80, 0.16);
+}
+
+
+/* ===== PROFILE & SETTINGS REDESIGN ===== */
+
+.profile-layout {
+    align-items: start;
+    gap: 22px;
+}
+
+.profile-card {
+    min-width: 0;
+    padding: 27px;
+}
+
+.profile-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.profile-card-heading h2 {
+    margin: 5px 0 0;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.35px;
+}
+
+.profile-overline {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.profile-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--muted);
+    background: rgba(255,255,255,.025);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.profile-card .card-desc {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#profileForm,
+#passwordForm {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.profile-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 0;
+    border-top: 1px solid var(--line);
+}
+
+.profile-detail-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.profile-detail-info label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.profile-detail-info strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.profile-hint {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.profile-edit-group {
+    padding: 0 0 18px;
+}
+
+#profileForm .form-group,
+#passwordForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#profileForm .form-group label,
+#passwordForm .form-group label {
+    color: #cbd9e9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .25px;
+}
+
+#profileForm input,
+#passwordForm input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 14px;
+    border: 1px solid rgba(145,165,189,.22);
+    border-radius: 9px;
+    outline: none;
+    background: #091625;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#profileForm input::placeholder,
+#passwordForm input::placeholder {
+    color: #647b94;
+}
+
+#profileForm input:focus,
+#passwordForm input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(88,217,255,.09);
+}
+
+.profile-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 13px;
+}
+
+#profileForm .primary-btn,
+#passwordForm .primary-btn {
+    min-height: 41px;
+    padding: 0 19px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: linear-gradient(105deg, #58d9ff, #58e0b4);
+    color: #071725;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, filter .2s;
+}
+
+#profileForm .primary-btn:hover,
+#passwordForm .primary-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+#profileForm .secondary-btn,
+#passwordForm .secondary-btn,
+.profile-detail > .secondary-btn {
+    min-height: 36px;
+    padding: 0 14px;
+    flex-shrink: 0;
+    border: 1px solid rgba(88,217,255,.25);
+    border-radius: 8px;
+    background: rgba(88,217,255,.055);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+#profileForm .secondary-btn:hover,
+#passwordForm .secondary-btn:hover,
+.profile-detail > .secondary-btn:hover {
+    background: rgba(88,217,255,.12);
+    border-color: rgba(88,217,255,.5);
+}
+
+.profile-message {
+    min-height: 18px;
+    margin: 12px 0 0;
+    color: var(--mint);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profile-footnote {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 9px rgba(88,224,180,.35);
+}
+
+.password-summary {
+    margin-bottom: 15px;
+}
+
+#passwordForm {
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+#passwordForm .profile-edit-actions {
+    padding-top: 2px;
+}
+
+#profileForm [hidden],
+#passwordForm[hidden],
+.profile-edit-actions[hidden],
+.profile-edit-group[hidden] {
+    display: none !important;
+}
+
+#profileForm button:disabled,
+#passwordForm button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 700px) {
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-detail {
+        align-items: flex-start;
+    }
+
+    .profile-detail > .secondary-btn {
+        margin-top: 2px;
+    }
+
+    .profile-edit-actions {
+        width: 100%;
+    }
+
+    .profile-edit-actions button {
+        flex: 1;
+    }
+}
+
+
+/* Password visibility toggle */
+.password-input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrap input {
+    width: 100%;
+    padding-right: 48px;
+    box-sizing: border-box;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #8da5ba;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #42d9d0;
+    background: rgba(66, 217, 208, 0.08);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #42d9d0;
+    outline-offset: 2px;
+}
+
+</style>
+<meta name="_csrf" th:content="${_csrf.token}">
+<meta name="_csrf_header" th:content="${_csrf.headerName}">
+</head>
+<body>
+
+
+<div class="app" id="dashboardApp">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-icon">🛡️</div><div><div class="brand-name">PhishGuard AI</div><div class="brand-sub">Security intelligence</div></div></div>
+<div class="nav-label">Workspace</div><nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="overview"><span class="nav-icon">▦</span>Overview</button>
+<button data-page="scanner"><span class="nav-icon">⌕</span>URL Scanner</button>
+<button data-page="email"><span class="nav-icon">✉</span>Email Scanner</button>
+<button data-page="history"><span class="nav-icon">◷</span>Scan History</button>
+<button data-page="threats"><span class="nav-icon">🛡</span>Threat Intelligence</button></nav>
+<div class="nav-label">Explore</div>
+<nav class="nav">
+    <button data-page="guide">
+        <span class="nav-icon">◇</span>Security Guide
+    </button>
+    <button data-page="about">
+        <span class="nav-icon">ⓘ</span>About & Status
+    </button>
+    <button data-page="profile">
+        <span class="nav-icon">👤</span>Profile & Settings
+    </button>
+</nav>
+<form th:action="@{/logout}" method="post"
+      class="logout-form"
+      onsubmit="return confirm('Are you sure you want to log out of PhishGuard AI?');">
+
+    <button type="submit" class="logout-button">
+        <span>↪</span> Logout
+    </button>
+</form>
+<p class="profile-message" id="passwordSuccessMessage" role="status"></p>
+<div class="sidebar-bottom"><div class="status-mini"><div class="status-row"><span class="pulse"></span> Application interface ready</div><p>Detection results depend on the configured model, rules and external threat-intelligence availability.</p></div></div>
+</aside>
+<main class="main"><header class="topbar"><div class="top-actions"><button class="mobile-menu" id="menuBtn" aria-label="Toggle navigation">☰</button><div class="crumb">PhishGuard AI <span style="color:#536b84"> / </span> <strong id="crumbTitle">Overview</strong></div></div><div class="top-actions"><div class="system-pill"><span class="pulse"></span> Console ready</div><div class="avatar">PG</div></div></header>
+<div class="content">
+<section class="page active" id="page-overview">
+<div class="page-head"><div><div class="eyebrow">Security at a glance</div><h1>Welcome to your security console.</h1><p>Monitor URL and email scans, review recent activity and move directly to the right scanner.</p></div><span class="tag">Combined protection</span></div>
+<div class="grid stats"><article class="card stat total"><div class="stat-label">Total scans</div><div class="stat-value" id="totalScans">0</div></article><article class="card stat safe"><div class="stat-label">Likely safe</div><div class="stat-value" id="safeScans">0</div></article><article class="card stat danger"><div class="stat-label">Potential phishing</div><div class="stat-value" id="phishingScans">0</div></article><article class="card stat"><div class="stat-label">Email scans</div><div class="stat-value" id="emailScans">0</div></article></div>
+<div class="grid two-col"><article class="card card-pad"><div class="card-title"><h2>Recent activity</h2><button class="small-btn" type="button" onclick="showPage('history')">View all →</button></div><p class="card-desc">Latest URL and email scans saved in the database.</p><div id="overviewRecent" class="empty-state">Loading recent activity...</div></article><article class="card card-pad"><div class="card-title"><h2>Quick actions</h2><span class="tag">Workspace</span></div><p class="card-desc">Choose the type of content you want to inspect.</p><div class="quick-list"><button class="quick-item" type="button" style="width:100%;text-align:left;color:inherit" onclick="showPage('scanner')"><div class="quick-icon">⌕</div><div><strong>Scan a website URL</strong><span>Check URL patterns, model estimate and URLhaus status.</span></div></button><button class="quick-item" type="button" style="width:100%;text-align:left;color:inherit" onclick="showPage('email')"><div class="quick-icon">✉</div><div><strong>Analyse an email</strong><span>Inspect message content, warning signs and extracted links.</span></div></button><button class="quick-item" type="button" style="width:100%;text-align:left;color:inherit" onclick="showPage('threats')"><div class="quick-icon">🛡</div><div><strong>Explore threat intelligence</strong><span>Review combined risk distribution and suspicious activity.</span></div></button></div></article></div>
+<div class="grid feature-grid section-gap"><article class="card feature"><div class="emoji">🧠</div><h3>Explainable URL analysis</h3><p>Review returned risk scores, rule indicators and model estimates when provided by the backend.</p></article><article class="card feature"><div class="emoji">✉️</div><h3>Email phishing checks</h3><p>Inspect suspicious message content, reasons, extracted links and safety recommendations.</p></article><article class="card feature"><div class="emoji">🗃️</div><h3>Combined scan records</h3><p>Review URL and email scan history together, with a type label for each record.</p></article></div>
+</section>
+
+<section class="page" id="page-scanner"><div class="page-head"><div><div class="eyebrow">Inspect a link</div><h1>URL Scanner</h1><p>Submit a URL for rule-based analysis, ML prediction and URLhaus lookup.</p></div><span class="tag">Detailed URL analysis</span></div><article class="card scanner-card"><div class="card-title"><h2>🔬 Website address analysis</h2><span class="tag">Do not visit suspicious links</span></div><p class="card-desc">Enter the full URL including its protocol (http:// or https://).</p><div class="input-row"><input class="url-input" id="scannerUrlInput" type="text" placeholder="https://website-address.com" autocomplete="url" spellcheck="false"><button class="primary" id="scannerScanButton" type="button">Analyse URL&nbsp; →</button></div><p class="hint">The scanner sends the URL text to your local backend. It does not open the website.</p><div class="result" id="scannerResult" role="status" aria-live="polite"></div></article>
+<div class="grid two-col section-gap"><article class="card card-pad"><div class="card-title"><h2>🧠 AI insights for this scan</h2><span class="tag">Immediate explanation</span></div><p class="card-desc">The details below are populated from the latest URL scan response.</p><div id="urlAiInsights" class="empty-state">Scan a URL to see its risk score, model estimate, URLhaus status and returned reasons here.</div></article><article class="card card-pad"><div class="card-title"><h2>Latest URL X-Ray</h2><span class="tag">Rule indicators</span></div><p class="card-desc">Configured URL-pattern checks, not a guarantee of safety.</p><div id="scannerXray" class="empty-state">Scan a URL to see its checks here.</div></article></div>
+<div class="grid two-col section-gap"><article class="card card-pad"><div class="card-title"><h2>How to read the result</h2></div><div class="quick-list"><div class="quick-item"><div class="quick-icon">🟢</div><div><strong>Likely Safe</strong><span>No high-risk pattern crossed the threshold. This does not prove the site is safe.</span></div></div><div class="quick-item"><div class="quick-icon">🔴</div><div><strong>Potential Phishing</strong><span>The combined risk score crossed the alert threshold.</span></div></div></div></article><article class="card card-pad"><div class="card-title"><h2>Threat-intelligence note</h2></div><div class="notice">URLhaus “Not listed” or an unavailable lookup does not mean a URL is harmless. Treat the scanner result as one signal, not a guarantee.</div></article></div></section>
+
+<section class="page" id="page-email"><div class="page-head"><div><div class="eyebrow">Inspect suspicious messages</div><h1>Email Phishing Scanner</h1><p>Check email content for phishing signals, suspicious links and requests for sensitive information.</p></div><span class="tag">Email threat analysis</span></div>
+<article class="card scanner-card"><div class="card-title"><h2>✉️ Analyse an email</h2><span class="tag">AI-assisted checks</span></div><p class="card-desc">Enter the sender, subject and email message below.</p><div class="grid" style="gap:13px"><input class="url-input" id="emailSender" type="text" placeholder="Sender email (e.g. security@example.com)"><input class="url-input" id="emailSubject" type="text" placeholder="Email subject"><textarea class="url-input" id="emailBody" rows="7" placeholder="Paste the email message here..." style="resize:vertical;line-height:1.7"></textarea><button class="primary" id="emailScanButton" type="button">Analyse Email →</button></div><p class="hint">Avoid including real passwords, OTPs or private personal information. The backend history stores sender, subject, score and result—not the full message body.</p><div class="result" id="emailResult" role="status" aria-live="polite"></div></article>
+<div class="grid two-col section-gap"><article class="card card-pad"><div class="card-title"><h2>🧠 AI insights & detection reasons</h2><span class="tag">This email</span></div><div id="emailInsights" class="empty-state">Submit an email to see its risk assessment and reasons.</div></article><article class="card card-pad"><div class="card-title"><h2>Extracted links</h2><span class="tag">URL inspection</span></div><div id="emailLinks" class="empty-state">Detected URLs will appear here.</div></article></div><article class="card card-pad section-gap"><div class="card-title"><h2>Safety recommendation</h2></div><div id="emailRecommendation" class="empty-state">Your recommendation will appear after analysis.</div></article></section>
+
+<section class="page" id="page-history"><div class="page-head"><div><div class="eyebrow">Your scan records</div><h1>Scan History</h1><p>Search, filter and export URL and email scan records saved by the backend.</p></div><span class="tag">Combined database records</span></div><article class="card card-pad"><div class="card-title"><h2>Previous scans</h2></div><div class="table-tools"><input class="search-input" id="historySearch" type="search" placeholder="⌕ Search URL, sender or subject..."><div class="actions"><button class="small-btn" id="exportHistoryButton" type="button">↓ Export CSV</button><button class="small-btn danger-btn" id="clearHistoryButton" type="button">Clear all history</button></div></div><div class="table-tools" style="margin-top:0"><div class="filters">
+    <button class="filter-btn active" data-filter="all" type="button">All scans</button>
+    <button class="filter-btn" data-filter="safe" type="button">Likely Safe</button>
+    <button class="filter-btn" data-filter="suspicious" type="button">Suspicious</button>
+    <button class="filter-btn" data-filter="phishing" type="button">Potential Danger</button>
+</div></div><div class="table-wrap"><table class="history-table"><thead><tr><th>Type</th><th>URL / Email subject</th><th>Sender</th><th>Risk score</th><th>Result</th><th>Scanned at</th></tr></thead><tbody id="historyTableBody"><tr><td class="empty-cell" colspan="6">Loading scan history...</td></tr></tbody></table></div></article></section>
+
+<section class="page" id="page-threats"><div class="page-head"><div><div class="eyebrow">Threat monitoring centre</div><h1>Threat Intelligence</h1><p>Explore combined URL and email scan activity, risk patterns and suspicious signals.</p></div><span class="tag">Combined security overview</span></div><div class="grid stats"><article class="card stat total"><div class="stat-label">Total scans</div><div class="stat-value" id="threatTotal">0</div></article><article class="card stat safe"><div class="stat-label">Likely safe</div><div class="stat-value" id="threatSafe">0</div></article><article class="card stat danger"><div class="stat-label">Potential phishing</div><div class="stat-value" id="threatPhishing">0</div></article><article class="card stat"><div class="stat-label">URL / Email scans</div><div class="stat-value" id="threatSplit">0 / 0</div></article></div><div class="grid two-col section-gap"><article class="card card-pad"><div class="card-title"><h2>📊 Combined risk distribution</h2><span class="tag">URL + Email</span></div><div id="threatRiskChart" class="empty-state">Loading risk distribution...</div></article><article class="card card-pad"><div class="card-title"><h2>🛡️ Security overview</h2></div><div id="threatOverview" class="quick-list"><div class="empty-state">Loading overview...</div></div></article></div><article class="card card-pad section-gap"><div class="card-title"><h2>🚨 Recent suspicious activity</h2><span class="tag">Latest records</span></div><div id="threatRecent" class="empty-state">Recent suspicious scans will appear here.</div></article><p class="hint section-gap">Statistics include records returned by the combined backend endpoints. URLhaus lookup status is only available for URL scans.</p></section>
+
+<section class="page" id="page-guide"><div class="page-head"><div><div class="eyebrow">Browse more safely</div><h1>Security Guide</h1><p>Simple habits that reduce the risk of phishing and malicious links.</p></div><span class="tag">Awareness centre</span></div><div class="grid tips-grid"><article class="card tip"><div class="tip-num">TIP 01</div><h3>Check the actual domain</h3><p>Read the domain carefully and watch for misspellings and lookalike characters.</p></article><article class="card tip"><div class="tip-num">TIP 02</div><h3>Be careful with urgent messages</h3><p>Messages demanding immediate payment, account recovery or password changes can pressure people into clicking.</p></article><article class="card tip"><div class="tip-num">TIP 03</div><h3>HTTPS is not a trust badge</h3><p>HTTPS encrypts the connection, but phishing websites can also use HTTPS.</p></article><article class="card tip"><div class="tip-num">TIP 04</div><h3>Don't share one-time passwords</h3><p>Never share passwords, OTPs, recovery codes or banking details through an unexpected link.</p></article><article class="card tip"><div class="tip-num">TIP 05</div><h3>Use a separate route to sign in</h3><p>Open the official app or type its known address instead of using an unexpected message link.</p></article><article class="card tip"><div class="tip-num">TIP 06</div><h3>Treat scan results as one signal</h3><p>A safe-looking result is not a guarantee. New or targeted malicious URLs may not be detected.</p></article></div></section>
+
+<section class="page" id="page-about"><div class="page-head"><div><div class="eyebrow">Project information</div><h1>About & Status</h1><p>Understand the components used by this PhishGuard AI application.</p></div><span class="tag">Project profile</span></div><div class="grid two-col"><article class="card card-pad"><div class="card-title"><h2>🛡️ PhishGuard AI</h2></div><p class="card-desc">A web application that analyses submitted URLs and email content using configured detection logic and connected services.</p><div class="quick-list"><div class="quick-item"><div class="quick-icon">☕</div><div><strong>Backend</strong><span>Java and Spring Boot</span></div></div><div class="quick-item"><div class="quick-icon">🧠</div><div><strong>URL machine learning</strong><span>Weka Random Forest classifier</span></div></div><div class="quick-item"><div class="quick-icon">🗄️</div><div><strong>Database</strong><span>MySQL URL and email scan history</span></div></div><div class="quick-item"><div class="quick-icon">🛰️</div><div><strong>Threat intelligence</strong><span>URLhaus API integration for URL checks</span></div></div></div></article><article class="card card-pad"><div class="card-title"><h2>Connection & privacy notes</h2></div><div class="quick-list"><div class="quick-item"><div class="quick-icon">🔐</div><div><strong>API credentials</strong><span>Keep API keys in environment variables or secure configuration. Never display them in the browser.</span></div></div><div class="quick-item"><div class="quick-icon">🌐</div><div><strong>External service</strong><span>URLhaus results depend on network access, API authentication and service availability.</span></div></div><div class="quick-item"><div class="quick-icon">⚠️</div><div><strong>Use limitation</strong><span>This project is an educational detection aid, not a guarantee that a website is safe or malicious.</span></div></div></div></article></div></section>
+
+
+
+
+<section class="page" id="page-profile">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">ACCOUNT MANAGEMENT</div>
+            <h1>Profile &amp; Settings</h1>
+            <p>Manage your personal information and account security.</p>
+        </div>
+        <span class="tag">Account settings</span>
+    </div>
+
+    <div class="grid two-col profile-layout">
+
+        <article class="card card-pad profile-card">
+            <div class="profile-card-heading">
+                <div>
+                    <div class="profile-overline">PERSONAL DETAILS</div>
+                    <h2>Personal Information</h2>
+                </div>
+                <span class="profile-icon">01</span>
+            </div>
+
+            <p class="card-desc">
+                Your account information and contact details.
+            </p>
+
+            <form id="profileForm" novalidate>
+                <div class="profile-detail">
+                    <div class="profile-detail-info">
+                        <label>FULL NAME</label>
+                        <strong id="profileFullName">Loading...</strong>
+                    </div>
+                    <button type="button" class="secondary-btn"
+                        id="changeNameButton">Change</button>
+                </div>
+
+                <div class="form-group profile-edit-group" id="nameEditGroup" hidden>
+                    <label for="editFullName">New full name</label>
+                    <input type="text" id="editFullName"
+                        placeholder="Enter your full name">
+                </div>
+
+                <div class="profile-detail">
+                    <div class="profile-detail-info">
+                        <label>EMAIL ADDRESS</label>
+                        <strong id="profileEmail">Loading...</strong>
+                    </div>
+                    <button type="button" class="secondary-btn"
+                        id="changeEmailButton">Change</button>
+                </div>
+
+                <div class="form-group profile-edit-group" id="emailEditGroup" hidden>
+                    <label for="editEmail">New email address</label>
+                    <input type="email" id="editEmail"
+                        placeholder="Enter your email address">
+                </div>
+
+                <div class="profile-edit-actions" id="profileEditActions" hidden>
+                    <button type="submit" class="primary-btn" id="saveProfileButton">
+                        Save changes
+                    </button>
+                    <button type="button" class="secondary-btn"
+                        id="cancelProfileEdit">Cancel</button>
+                </div>
+
+                <p class="profile-message" id="profileMessage" role="status"></p>
+            </form>
+
+            <div class="profile-footnote">
+                <span class="status-dot"></span>
+                Your account information is private.
+            </div>
+        </article>
+
+        <article class="card card-pad profile-card">
+            <div class="profile-card-heading">
+                <div>
+                    <div class="profile-overline">ACCOUNT PROTECTION</div>
+                    <h2>Security</h2>
+                </div>
+                <span class="profile-icon">02</span>
+            </div>
+
+            <p class="card-desc">
+                Maintain the security of your PhishGuard AI account.
+            </p>
+
+            <div class="profile-detail password-summary">
+                <div class="profile-detail-info">
+                    <label>ACCOUNT PASSWORD</label>
+                    <strong>••••••••••••</strong>
+                    <span class="profile-hint">Change your password periodically.</span>
+                </div>
+                <button type="button" class="secondary-btn"
+                    id="changePasswordButton">Change password</button>
+            </div>
+
+            
+<form id="passwordForm" hidden novalidate>
+    <div class="form-group">
+        <label for="currentPassword">Current password</label>
+        <div class="password-input-wrap">
+            <input type="password" id="currentPassword"
+                placeholder="Enter current password"
+                autocomplete="current-password">
+            <button type="button" class="password-toggle"
+                data-password-target="currentPassword"
+                aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="newPassword">New password</label>
+        <div class="password-input-wrap">
+            <input type="password" id="newPassword"
+                placeholder="At least 8 characters"
+                autocomplete="new-password">
+            <button type="button" class="password-toggle"
+                data-password-target="newPassword"
+                aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="confirmNewPassword">Confirm new password</label>
+        <div class="password-input-wrap">
+            <input type="password" id="confirmNewPassword"
+                placeholder="Re-enter new password"
+                autocomplete="new-password">
+            <button type="button" class="password-toggle"
+                data-password-target="confirmNewPassword"
+                aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="profile-edit-actions">
+        <button type="submit" class="primary-btn" id="updatePasswordButton">
+            Update password
+        </button>
+        <button type="button" class="secondary-btn"
+            id="cancelPasswordEdit">Cancel</button>
+    </div>
+
+    <p class="profile-message" id="passwordMessage" role="status"></p>
+</form>
+
+
+            <div class="profile-footnote">
+                <span class="status-dot"></span>
+                Passwords are securely stored using encryption.
+            </div>
+        </article>
+    </div>
+</section>
+
+
+
+
+<footer>© 2026 PhishGuard AI · Security intelligence for safer browsing</footer>
+</div></main></div>
+
+<script>
+"use strict";
+const welcomeScreen=document.getElementById("welcomeScreen"),dashboardApp=document.getElementById("dashboardApp");
+const pageNames={overview:"Overview",scanner:"URL Scanner",email:"Email Scanner",history:"Scan History",threats:"Threat Intelligence",guide:"Security Guide",profile: "Profile & Settings",about:"About & Status"};
+let currentHistoryFilter="all",combinedHistory=[];
+
+document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+
+function showPage(name){
+    document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+
+    const page=document.getElementById("page-"+name);
+    if(page) page.classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(button=>
+        button.classList.toggle("active",button.dataset.page===name)
+    );
+
+    document.getElementById("crumbTitle").textContent=pageNames[name]||"Overview";
+    document.getElementById("sidebar").classList.remove("open");
+
+    if(name==="overview") refreshDashboardData();
+    if(name==="history") loadScanHistory();
+    if(name==="threats") loadThreatDashboard();
+    if(name==="profile") loadProfile();
+}
+
+
+
+
+let originalProfile = {
+    fullName: "",
+    email: ""
+};
+
+let profileEditMode = "";
+
+const profileForm = document.getElementById("profileForm");
+const passwordForm = document.getElementById("passwordForm");
+
+function setProfileEditMode(mode) {
+    profileEditMode = mode;
+
+    const nameGroup = document.getElementById("nameEditGroup");
+    const emailGroup = document.getElementById("emailEditGroup");
+    const actions = document.getElementById("profileEditActions");
+
+    nameGroup.hidden = mode !== "name";
+    emailGroup.hidden = mode !== "email";
+    actions.hidden = !mode;
+
+    const nameInput = document.getElementById("editFullName");
+    const emailInput = document.getElementById("editEmail");
+
+    nameInput.required = mode === "name";
+    emailInput.required = mode === "email";
+
+    nameInput.value = originalProfile.fullName;
+    emailInput.value = originalProfile.email;
+
+    document.getElementById("profileMessage").textContent = "";
+
+    if (mode === "name") nameInput.focus();
+    if (mode === "email") emailInput.focus();
+}
+
+async function loadProfile() {
+    const message = document.getElementById("profileMessage");
+
+    try {
+        const response = await fetch("/api/profile", {
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load your profile. Please log in again.");
+        }
+
+        const profile = await response.json();
+
+        originalProfile.fullName = profile.fullName || "";
+        originalProfile.email = profile.email || "";
+
+        document.getElementById("profileFullName").textContent =
+            originalProfile.fullName || "Not provided";
+
+        document.getElementById("profileEmail").textContent =
+            originalProfile.email || "Not provided";
+
+        setProfileEditMode("");
+    } catch (error) {
+        console.error("Profile loading error:", error);
+        message.textContent = error.message;
+    }
+}
+
+// Open name editor
+document.getElementById("changeNameButton").addEventListener("click", function() {
+    setProfileEditMode("name");
+});
+
+// Open email editor
+document.getElementById("changeEmailButton").addEventListener("click", function() {
+    setProfileEditMode("email");
+});
+
+// Cancel profile editing
+document.getElementById("cancelProfileEdit").addEventListener("click", function() {
+    setProfileEditMode("");
+});
+
+// Save name or email
+profileForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!profileEditMode) return;
+
+    const message = document.getElementById("profileMessage");
+    const saveButton = document.getElementById("saveProfileButton");
+
+    const fullName = profileEditMode === "name"
+        ? document.getElementById("editFullName").value.trim()
+        : originalProfile.fullName;
+
+    const email = profileEditMode === "email"
+        ? document.getElementById("editEmail").value.trim()
+        : originalProfile.email;
+
+    if (!fullName || !email) {
+        message.textContent = "Please enter valid information.";
+        return;
+    }
+
+    if (profileEditMode === "email" &&
+        !document.getElementById("editEmail").checkValidity()) {
+        message.textContent = "Please enter a valid email address.";
+        return;
+    }
+
+    const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+
+    saveButton.disabled = true;
+    message.textContent = "Saving changes...";
+
+    try {
+        const response = await fetch("/api/profile", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                [csrfHeader]: csrfToken
+            },
+            body: JSON.stringify({ fullName, email })
+        });
+
+        const responseText = await response.text();
+        let data = {};
+
+        try {
+            data = responseText ? JSON.parse(responseText) : {};
+        } catch {
+            throw new Error("The server returned an unexpected response. Please log in again if your session has expired.");
+        }
+
+        if (!response.ok) {
+            throw new Error(data.detail || data.message || "Profile update failed.");
+        }
+
+        originalProfile.fullName = data.fullName || fullName;
+        originalProfile.email = data.email || email;
+
+        document.getElementById("profileFullName").textContent =
+            originalProfile.fullName;
+
+        document.getElementById("profileEmail").textContent =
+            originalProfile.email;
+
+        setProfileEditMode("");
+
+        message.textContent = data.message || "Your changes have been saved.";
+
+        if (profileEditMode === "email") {
+            // This mode is cleared above; email session behaviour is handled by the server.
+        }
+
+    } catch (error) {
+        message.textContent = error.message;
+    } finally {
+        saveButton.disabled = false;
+    }
+});
+
+// Password editor
+const passwordSummary = document.querySelector(".password-summary");
+
+document.getElementById("changePasswordButton").addEventListener("click", function() {
+    passwordForm.hidden = false;
+    passwordSummary.hidden = true;
+
+    document.getElementById("passwordMessage").textContent = "";
+    document.getElementById("passwordSuccessMessage").textContent = "";
+
+    document.getElementById("currentPassword").focus();
+});
+
+document.getElementById("cancelPasswordEdit").addEventListener("click", function() {
+    passwordForm.reset();
+    passwordForm.hidden = true;
+    passwordSummary.hidden = false;
+    document.getElementById("passwordMessage").textContent = "";
+});
+
+// Update password
+passwordForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("passwordMessage");
+    const updateButton = document.getElementById("updatePasswordButton");
+
+    const currentPassword = document.getElementById("currentPassword").value;
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmNewPassword").value;
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+        message.textContent = "Please complete all password fields.";
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        message.textContent = "Your new password must contain at least 8 characters.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "The new passwords do not match.";
+        return;
+    }
+
+    if (currentPassword === newPassword) {
+        message.textContent = "Your new password must be different from your current password.";
+        return;
+    }
+
+    const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+
+    updateButton.disabled = true;
+    message.textContent = "Updating password...";
+
+    try {
+        const response = await fetch("/api/profile/change-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                [csrfHeader]: csrfToken
+            },
+            body: JSON.stringify({
+                currentPassword,
+                newPassword,
+                confirmPassword
+            })
+        });
+
+        const responseText = await response.text();
+        let data = {};
+
+        try {
+            data = responseText ? JSON.parse(responseText) : {};
+        } catch {
+            throw new Error("Unexpected server response. Please check your login session.");
+        }
+
+        if (!response.ok) {
+            throw new Error(data.detail || data.message || "Password update failed.");
+        }
+
+        document.getElementById("passwordSuccessMessage").textContent =
+    data.message || "Password updated successfully.";
+        passwordForm.reset();
+        passwordForm.hidden = true;
+        passwordSummary.hidden = false;
+
+    } catch (error) {
+        message.textContent = error.message;
+    } finally {
+        updateButton.disabled = false;
+    }
+});
+
+refreshDashboardData();
+function showResult(targetId, message, type) {
+    const box = document.getElementById(targetId);
+    if (!box) return;
+
+    box.className = "result visible " + type;
+    box.replaceChildren();
+
+    const heading = document.createElement("div");
+    heading.className = "result-message";
+    heading.textContent = message;
+
+    const note = document.createElement("p");
+    note.className = "result-note";
+
+    note.textContent =
+        type === "safe"
+            ? "No high-risk pattern crossed the current threshold. This does not guarantee the content is safe."
+        : type === "danger"
+            ? "Potential danger detected. Avoid clicking links or sharing sensitive information."
+        : type === "suspicious"
+            ? "Suspicious indicators detected. Verify the content before proceeding."
+        : "Review the message and try again if needed.";
+
+    box.append(heading, note);
+}
+function getVerdictType(result) {
+    const verdict = String(result || "").toLowerCase();
+
+    if (verdict.includes("potential danger") ||
+        verdict.includes("potential phishing")) {
+        return "danger";
+    }
+
+    if (verdict.includes("suspicious")) {
+        return "suspicious";
+    }
+
+    if (verdict.includes("likely safe") ||
+        verdict === "safe" ||
+        verdict.includes("safe")) {
+        return "safe";
+    }
+
+    return "error";
+}
+
+function isPhishing(result) {
+    return getVerdictType(result) === "danger";
+}
+function statusType(result){return isPhishing(result)?"danger":String(result||"").toLowerCase().includes("likely safe")?"safe":"error";}
+function makeEmpty(target,message){target.className="empty-state";target.textContent=message;}
+function appendText(parent,tagName,className,text){const el=document.createElement(tagName);if(className)el.className=className;el.textContent=text??"";parent.append(el);return el;}
+
+async function scanURL(){
+    const input=document.getElementById("scannerUrlInput");
+    const button=document.getElementById("scannerScanButton");
+    const url=input.value.trim();
+
+    if(!url){
+        showResult("scannerResult","Please enter a URL to scan.","error");
+        return;
+    }
+
+    if(!/^https?:\/\//i.test(url)){
+        showResult("scannerResult","Please include http:// or https:// at the beginning of the URL.","error");
+        return;
+    }
+
+    button.disabled=true;
+    button.textContent="Scanning...";
+
+    const box=document.getElementById("scannerResult");
+    box.className="result visible";
+    box.textContent="⏳ Analysing URL...";
+
+    try{
+        const csrfToken=document.querySelector('meta[name="_csrf"]').content;
+        const csrfHeader=document.querySelector('meta[name="_csrf_header"]').content;
+
+        const response=await fetch("/api/scan-details",{
+            method:"POST",
+            headers:{
+                "Content-Type":"text/plain",
+                [csrfHeader]:csrfToken
+            },
+            body:url
+        });
+
+        if(!response.ok) throw new Error("Server error: "+response.status);
+
+        const details=await response.json();
+        const summary=details.summary||((details.result||"Scan completed")+" | Risk Score: "+(details.riskScore??"—")+"/100");
+
+        showResult("scannerResult", summary, getVerdictType(details.result));
+        renderUrlInsights(details);
+        renderUrlXray(url);
+        await refreshDashboardData();
+
+    }catch(error){
+        showResult("scannerResult","Unable to connect to the PhishGuard AI backend. Check that the application is running.","error");
+        makeEmpty(document.getElementById("urlAiInsights"),"URL insights could not be loaded because the scan request failed.");
+        console.error("URL scan error:",error);
+    }finally{
+        button.disabled=false;
+        button.textContent="Analyse URL  →";
+    }
+}
+
+
+function renderUrlInsights(details) {
+    const target = document.getElementById("urlAiInsights");
+    target.replaceChildren();
+    target.className = "";
+
+    const grid = document.createElement("div");
+    grid.className = "explanation-grid";
+
+    const metrics = [
+        { label: "Final risk score", value: details.riskScore !== undefined ? details.riskScore + "/100" : "Unavailable" },
+        { label: "Rule-based risk", value: details.ruleRisk !== undefined ? details.ruleRisk + "/100" : "Unavailable" },
+        { label: "ML phishing estimate", value: details.mlRisk !== undefined && details.mlRisk !== null ? details.mlRisk + "%" : "Unavailable" },
+        { label: "URLhaus status", value: details.urlhausStatus || "Not reported" }
+    ];
+
+    metrics.forEach(metric => {
+        const item = document.createElement("div");
+        item.className = "explanation-item";
+        appendText(item, "strong", "", metric.label);
+        appendText(item, "span", "", metric.value);
+        grid.append(item);
+    });
+
+    target.append(grid);
+
+    const title = appendText(target, "h3", "", "Why this result was returned");
+    title.style.cssText = "font-size:12px;margin:17px 0 9px";
+
+    const list = document.createElement("ul");
+    list.className = "explanation-list";
+
+    const reasons = Array.isArray(details.reasons) ? details.reasons : [];
+
+    (reasons.length ? reasons : ["No detailed indicators were returned."])
+        .forEach(reason => appendText(list, "li", "", reason));
+
+    target.append(list);
+
+    const recommendation = document.createElement("div");
+    recommendation.className = "recommendation-box";
+
+    appendText(recommendation, "strong", "", "Safety recommendation: ");
+
+    recommendation.append(
+        document.createTextNode(
+            details.recommendation ||
+            "Verify the website independently before sharing sensitive information."
+        )
+    );
+
+    target.append(recommendation);
+}
+
+function renderUrlXray(rawUrl){const target=document.getElementById("scannerXray"),lower=rawUrl.toLowerCase(),words=["login","verify","verification","secure","account","update","password","bank"],matches=words.filter(word=>lower.includes(word)),hasAt=rawUrl.includes("@"),hasIp=/https?:\/\/\d+\.\d+\.\d+\.\d+/i.test(rawUrl),isLong=rawUrl.length>100,isHttps=lower.startsWith("https://");const rows=[{title:"Suspicious keyword check",detail:matches.length?"Matched: "+matches.join(", ")+" (configured rule: +"+matches.length*10+" points).":"No configured suspicious keywords matched.",warn:matches.length>0},{title:"At-sign character",detail:hasAt?"An @ character was found (configured rule: +25 points).":"No @ character found.",warn:hasAt},{title:"IP-address pattern",detail:hasIp?"An IPv4-address pattern was found (configured rule: +25 points).":"No IPv4-address pattern detected.",warn:hasIp},{title:"URL length",detail:isLong?"URL is longer than 100 characters (configured rule: +15 points).":"URL is 100 characters or shorter.",warn:isLong},{title:"Connection scheme",detail:isHttps?"Uses HTTPS. Encryption does not establish trustworthiness.":"Does not begin with HTTPS; avoid sending sensitive information over an unencrypted connection.",warn:!isHttps}];target.className="xray-list";target.replaceChildren();rows.forEach(row=>{const card=document.createElement("div");card.className="xray-item"+(row.warn?" warn":"");const dot=document.createElement("span");dot.className="dot";const wrap=document.createElement("div");appendText(wrap,"strong","",row.title);appendText(wrap,"span","",row.detail);card.append(dot,wrap);target.append(card);});}
+async function scanEmail(){const sender=document.getElementById("emailSender").value.trim(),subject=document.getElementById("emailSubject").value.trim(),body=document.getElementById("emailBody").value.trim(),button=document.getElementById("emailScanButton"),resultBox=document.getElementById("emailResult");if(!sender||!subject||!body){showResult("emailResult","Please fill in all three email fields.","error");return;}button.disabled=true;button.textContent="Analysing email...";resultBox.className="result visible";resultBox.textContent="Checking email for phishing indicators...";try{const csrfToken=document.querySelector('meta[name="_csrf"]').content;
+const csrfHeader=document.querySelector('meta[name="_csrf_header"]').content;
+
+const response=await fetch("/api/scan-email",{
+    method:"POST",
+    headers:{
+        "Content-Type":"application/json",
+        [csrfHeader]:csrfToken
+    },
+    body:JSON.stringify({sender,subject,body})
+});if(!response.ok)throw new Error("Server error: "+response.status);const data=await response.json(),risk=Math.max(0,Math.min(100,Number(data.riskScore)||0)),phishing=isPhishing(data.result),riskColor=risk>=61?"#ff5268":risk>=30?"#ffb547":"#22c997";showResult(
+    "emailResult",
+    (data.result || "Analysis completed") + " | Risk Score: " + risk + "/100",
+    getVerdictType(data.result)
+);const panel=document.createElement("div");panel.className="meter-panel";const meter=document.createElement("div");meter.className="risk-meter";meter.style.background="conic-gradient("+riskColor+" "+risk+"%,rgba(150,170,195,.15) "+risk+"%)";const inner=document.createElement("div");inner.className="risk-inner";const score=appendText(inner,"strong","",risk+"/100");score.style.color=riskColor;appendText(inner,"small","","RISK SCORE");meter.append(inner);const info=document.createElement("div");info.style.flex="1";info.style.minWidth="180px";const title = appendText(
+    info,
+    "h3",
+    "",
+    getVerdictType(data.result) === "danger"
+        ? "Potential danger detected"
+        : getVerdictType(data.result) === "suspicious"
+            ? "Suspicious indicators detected"
+            : "Email analysis complete"
+);title.style.cssText="margin:0 0 8px;color:"+riskColor;appendText(info,"p","",risk>=50?"This email has multiple phishing indicators. Avoid clicking links or sharing sensitive information.":"Review the detected indicators before trusting this email.").style.cssText="margin:0;line-height:1.6;color:#b8c7d9";panel.append(meter,info);resultBox.append(panel);renderEmailInsights(data,risk);renderEmailLinks(data.extractedUrls);const rec=document.getElementById("emailRecommendation");rec.className="recommendation-box";rec.textContent=data.recommendation||"Verify the message independently before trusting it.";await refreshDashboardData();}catch(error){showResult("emailResult","Unable to analyse the email. Check that the backend is running and the endpoint is available.","error");makeEmpty(document.getElementById("emailInsights"),"Email insights could not be loaded because the scan request failed.");console.error("Email scan error:",error);}finally{button.disabled=false;button.textContent="Analyse Email →";}}
+
+function renderEmailInsights(data, risk) {
+    const target = document.getElementById("emailInsights");
+    target.replaceChildren();
+    target.className = "";
+
+    const summary = document.createElement("div");
+    summary.className = "explanation-grid";
+
+    const items = [
+        { label: "Risk score", value: risk + "/100" },
+        { label: "Assessment", value: data.result || "Not reported" },
+        { label: "Signals returned", value: Array.isArray(data.reasons) ? data.reasons.length : 0 },
+        { label: "Extracted links", value: Array.isArray(data.extractedUrls) ? data.extractedUrls.length : 0 }
+    ];
+
+    items.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "explanation-item";
+        appendText(box, "strong", "", item.label);
+        appendText(box, "span", "", item.value);
+        summary.append(box);
+    });
+
+    target.append(summary);
+
+    appendText(target, "h3", "", "Why this result was returned")
+        .style.cssText = "font-size:12px;margin:17px 0 9px";
+
+    const reasons = Array.isArray(data.reasons) ? data.reasons : [];
+
+    if (reasons.length) {
+        const list = document.createElement("ul");
+        list.className = "explanation-list";
+        reasons.forEach(reason => appendText(list, "li", "", reason));
+        target.append(list);
+    } else {
+        appendText(target, "p", "", "No detailed warning reasons were returned.");
+    }
+}
+
+
+function renderEmailLinks(urls) {
+    const target = document.getElementById("emailLinks");
+    target.replaceChildren();
+
+    const list = Array.isArray(urls) ? urls : [];
+
+    if (!list.length) {
+        makeEmpty(target, "No URLs were extracted from this email.");
+        return;
+    }
+
+    target.className = "quick-list";
+
+    list.forEach(url => {
+        const item = document.createElement("div");
+        item.className = "quick-item";
+        item.style.alignItems = "flex-start";
+
+        const icon = document.createElement("div");
+        icon.className = "quick-icon";
+        icon.textContent = "🔗";
+
+        const content = document.createElement("div");
+        content.style.flex = "1";
+        content.style.minWidth = "0";
+
+        const linkText = appendText(content, "strong", "", url);
+        linkText.style.cssText =
+            "display:block;overflow-wrap:anywhere;";
+
+        appendText(
+            content,
+            "span",
+            "",
+            "Extracted from submitted email text. Do not open unless independently verified."
+        );
+
+        const actions = document.createElement("div");
+        actions.style.cssText =
+            "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;";
+
+        const copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.textContent = "📋 Copy Link";
+
+        copyButton.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(url);
+                copyButton.textContent = "✓ Copied!";
+            } catch (error) {
+                copyButton.textContent = "Copy failed";
+                console.error("Copy link error:", error);
+            }
+        });
+
+        const scanButton = document.createElement("button");
+        scanButton.type = "button";
+        scanButton.textContent = "🔍 Scan URL";
+
+        const scanResult = document.createElement("div");
+        scanResult.style.cssText =
+            "margin-top:12px;line-height:1.6;";
+
+        scanButton.addEventListener("click", async () => {
+            scanButton.disabled = true;
+            scanButton.textContent = "Scanning...";
+            scanResult.replaceChildren();
+
+            try {
+                const csrfToken =
+                    document.querySelector('meta[name="_csrf"]').content;
+
+                const csrfHeader =
+                    document.querySelector('meta[name="_csrf_header"]').content;
+
+                const response = await fetch("/api/scan-details", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "text/plain",
+                        [csrfHeader]: csrfToken
+                    },
+                    body: url
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server error: " + response.status);
+                }
+
+                const data = await response.json();
+
+                const risk = Number(data.riskScore);
+                const verdict = data.result || "Analysis completed";
+
+                const resultTitle = appendText(
+                    scanResult,
+                    "strong",
+                    "",
+                    verdict + " | Risk Score: " + risk + "/100"
+                );
+
+                resultTitle.style.cssText =
+                    "display:block;color:" +
+                    (risk >= 61 ? "#ff5268" :
+                     risk >= 30 ? "#ffb547" : "#22c997");
+
+                if (data.mlRisk !== undefined && data.mlRisk !== null) {
+                    appendText(
+                        scanResult,
+                        "div",
+                        "",
+                        "ML Risk: " + data.mlRisk + "/100"
+                    );
+                }
+
+                if (data.urlhausStatus) {
+                    appendText(
+                        scanResult,
+                        "div",
+                        "",
+                        "URLhaus: " + data.urlhausStatus
+                    );
+                }
+
+                if (data.recommendation) {
+                    appendText(
+                        scanResult,
+                        "p",
+                        "",
+                        data.recommendation
+                    );
+                }
+
+            } catch (error) {
+                appendText(
+                    scanResult,
+                    "p",
+                    "",
+                    "Unable to scan this URL. Please try again."
+                );
+
+                console.error("Extracted URL scan error:", error);
+
+            } finally {
+                scanButton.disabled = false;
+                scanButton.textContent = "🔍 Scan Again";
+            }
+        });
+
+        actions.append(copyButton, scanButton);
+        content.append(actions, scanResult);
+        item.append(icon, content);
+        target.append(item);
+    });
+}
+
+async function getCombinedHistory(){const response=await fetch("/api/history/all");if(!response.ok)throw new Error("Unable to retrieve combined scan history (HTTP "+response.status+").");const history=await response.json();return Array.isArray(history)?history:[];}
+async function getCombinedStats(){const response=await fetch("/api/stats/all");if(!response.ok)throw new Error("Unable to retrieve combined statistics (HTTP "+response.status+").");return await response.json();}
+async function refreshDashboardData(){await Promise.all([loadStatistics(),loadScanHistory()]);}
+async function loadStatistics(){try{const stats=await getCombinedStats();setText("totalScans",stats.totalScans??0);setText("safeScans",stats.safeScans??0);setText("phishingScans",stats.phishingScans??0);setText("emailScans",stats.emailScans??0);}catch(error){console.error("Combined statistics error:",error);}}
+function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
+async function loadScanHistory(){const body=document.getElementById("historyTableBody");if(!body)return;try{combinedHistory=await getCombinedHistory();renderHistoryTable();renderOverviewRecent();}catch(error){body.replaceChildren();const row=document.createElement("tr"),cell=document.createElement("td");cell.className="empty-cell";cell.colSpan=6;cell.textContent="Unable to load combined scan history. Confirm that the backend exposes /api/history/all.";row.append(cell);body.append(row);makeEmpty(document.getElementById("overviewRecent"),"Unable to load recent activity.");console.error("History error:",error);}}
+function renderHistoryTable(){const body=document.getElementById("historyTableBody");body.replaceChildren();if(!combinedHistory.length){const row=document.createElement("tr"),cell=document.createElement("td");cell.className="empty-cell";cell.colSpan=6;cell.textContent="No scan history yet. Run a URL or email scan to create a record.";row.append(cell);body.append(row);return;}combinedHistory.forEach(scan=>{const row=document.createElement("tr"),type=document.createElement("td"),target=document.createElement("td"),sender=document.createElement("td"),score=document.createElement("td"),result=document.createElement("td"),date=document.createElement("td");const email=String(scan.type||"URL").toUpperCase()==="EMAIL";const pill=appendText(type,"span","type-pill"+(email?" email":""),email?"EMAIL":"URL");target.textContent=scan.target??scan.url??scan.subject??"—";sender.textContent=scan.sender||"—";score.textContent=(scan.riskScore??"—")+"/100";result.textContent=scan.result??"—";const verdictType = getVerdictType(scan.result);
+
+result.className =
+    verdictType === "danger" ? "danger-text" :
+    verdictType === "suspicious" ? "suspicious-text" :
+    verdictType === "safe" ? "safe-text" :
+    "";date.textContent=scan.scannedAt?new Date(scan.scannedAt).toLocaleString():"—";row.append(type,target,sender,score,result,date);row.dataset.type=email?"email":"url";row.dataset.search=[scan.target,scan.url,scan.subject,scan.sender,scan.result].join(" ").toLowerCase();body.append(row);});applyHistoryView();}
+function renderOverviewRecent(){const target=document.getElementById("overviewRecent");target.replaceChildren();const recent=combinedHistory.slice().sort((a,b)=>new Date(b.scannedAt||0)-new Date(a.scannedAt||0)).slice(0,5);if(!recent.length){makeEmpty(target,"No scans recorded yet. Use Quick actions to run your first scan.");return;}target.className="";recent.forEach(scan=>{const row=document.createElement("div");row.className="activity-row";appendText(row,"span","type-pill"+(String(scan.type).toUpperCase()==="EMAIL"?" email":""),scan.type||"URL");const main=document.createElement("div");main.className="activity-main";appendText(main,"strong","",scan.target||scan.url||scan.subject||"Scan record");appendText(main,"span","",(scan.result||"Result unavailable")+" · "+(scan.scannedAt?new Date(scan.scannedAt).toLocaleString():"Date unavailable"));const score=appendText(row,"span","activity-score",(scan.riskScore??"—")+"/100");score.style.color=isPhishing(scan.result)?"var(--red)":"var(--mint)";row.append(main);target.append(row);});}
+function filterScanHistory(type,button){currentHistoryFilter=type;document.querySelectorAll(".filter-btn").forEach(item=>item.classList.toggle("active",item===button));applyHistoryView();}
+
+
+function applyHistoryView() {
+    const query = (
+        document.getElementById("historySearch")?.value || ""
+    ).toLowerCase().trim();
+
+    document.querySelectorAll("#historyTableBody tr").forEach(row => {
+        if (!row.dataset.search) return;
+
+        const text = row.dataset.search || "";
+        const result = (row.cells[4]?.textContent || "").trim();
+
+        const queryMatch = text.includes(query);
+        const verdictType = getVerdictType(result);
+
+        const filterMatch =
+            currentHistoryFilter === "all" ||
+            (currentHistoryFilter === "safe" && verdictType === "safe") ||
+            (currentHistoryFilter === "suspicious" && verdictType === "suspicious") ||
+            (currentHistoryFilter === "phishing" && verdictType === "danger");
+
+        row.style.display = queryMatch && filterMatch ? "" : "none";
+    });
+}
+
+
+
+async function clearScanHistory() {
+    if (!confirm("Delete ALL saved URL and email scan records? This cannot be undone.")) {
+        return;
+    }
+
+    try {
+        const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+        const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+
+        const response = await fetch("/api/history/all", {
+            method: "DELETE",
+            headers: {
+                [csrfHeader]: csrfToken
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        await refreshDashboardData();
+
+        if (document.getElementById("page-threats").classList.contains("active")) {
+            await loadThreatDashboard();
+        }
+
+        alert("URL and email scan history cleared.");
+
+    } catch (error) {
+        alert("Unable to clear combined history. Please check the backend.");
+        console.error("Clear history error:", error);
+    }
+}
+
+async function exportScanHistory(){try{const history=await getCombinedHistory();if(!history.length){alert("No scan history available to export.");return;}const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';const rows=[ ["Type","URL / Email Subject","Sender","Risk Score","Result","Scanned At"] ];history.forEach(scan=>rows.push([scan.type,scan.target??scan.url??scan.subject,scan.sender,scan.riskScore,scan.result,scan.scannedAt]));const blob=new Blob(["\uFEFF"+rows.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="PhishGuard_Combined_Scan_History.csv";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);}catch(error){alert("Unable to export combined scan history.");console.error(error);}}
+
+async function loadThreatDashboard() {
+    try {
+        const [stats, history] = await Promise.all([
+            getCombinedStats(),
+            getCombinedHistory()
+        ]);
+
+        const total = Number(stats.totalScans) || 0;
+        const safe = Number(stats.safeScans) || 0;
+        const suspiciousCount = Number(stats.suspiciousScans) || 0;
+        const danger = Number(
+            stats.potentialDangerScans ?? stats.phishingScans
+        ) || 0;
+
+        const urlCount = Number(stats.urlScans) || 0;
+        const emailCount = Number(stats.emailScans) || 0;
+
+        setText("threatTotal", total);
+        setText("threatSafe", safe);
+        setText("threatPhishing", danger);
+        setText("threatSplit", urlCount + " / " + emailCount);
+
+        // Combined risk distribution
+        const chart = document.getElementById("threatRiskChart");
+        chart.replaceChildren();
+
+        if (!total) {
+            makeEmpty(chart, "No saved URL or email scans are available yet.");
+        } else {
+            const groups = [
+                ["Likely Safe", safe, "#22c997"],
+                ["Suspicious", suspiciousCount, "#ffb547"],
+                ["Potential Danger", danger, "#ff5268"]
+            ];
+
+            groups.forEach(([label, count, color]) => {
+                const percent = count / total * 100;
+
+                const item = document.createElement("div");
+                item.style.marginBottom = "18px";
+
+                const head = document.createElement("div");
+                head.className = "metric-head";
+
+                appendText(head, "strong", "", label);
+                appendText(
+                    head,
+                    "span",
+                    "",
+                    count + " (" + percent.toFixed(1) + "%)"
+                );
+
+                const track = document.createElement("div");
+                track.className = "progress-track";
+
+                const fill = document.createElement("div");
+                fill.className = "progress-fill";
+                fill.style.width = percent + "%";
+                fill.style.background = color;
+
+                track.append(fill);
+                item.append(head, track);
+                chart.append(item);
+            });
+        }
+
+        // Security overview
+        const overview = document.getElementById("threatOverview");
+        overview.replaceChildren();
+
+        [
+            { icon: "📡", label: "Total scans", value: total },
+            { icon: "🔗", label: "URL scans", value: urlCount },
+            { icon: "✉️", label: "Email scans", value: emailCount },
+            { icon: "🟢", label: "Likely Safe", value: safe },
+            { icon: "🟡", label: "Suspicious", value: suspiciousCount },
+            { icon: "🔴", label: "Potential Danger", value: danger }
+        ].forEach(({ icon, label, value }) => {
+            const item = document.createElement("div");
+            item.className = "quick-item";
+
+            appendText(item, "div", "quick-icon", icon);
+
+            const content = document.createElement("div");
+            appendText(content, "strong", "", label);
+            appendText(content, "span", "", value);
+
+            item.append(content);
+            overview.append(item);
+        });
+
+        // Recent suspicious activity
+        const recent = document.getElementById("threatRecent");
+        recent.replaceChildren();
+
+        const suspiciousRecords = history
+            .filter(scan => {
+                const verdict = String(scan.result || "").toLowerCase();
+                const score = Number(scan.riskScore) || 0;
+
+                return score >= 30 ||
+                    verdict.includes("suspicious") ||
+                    verdict.includes("potential danger") ||
+                    verdict.includes("potential phishing");
+            })
+            .sort((a, b) =>
+                new Date(b.scannedAt || 0) - new Date(a.scannedAt || 0)
+            )
+            .slice(0, 6);
+
+        if (!suspiciousRecords.length) {
+            makeEmpty(
+                recent,
+                "No suspicious URL or email scans found in the saved records."
+            );
+        } else {
+            recent.className = "";
+
+            suspiciousRecords.forEach(scan => {
+                const row = document.createElement("div");
+                row.className = "activity-row";
+
+                const verdict = String(scan.result || "").toLowerCase();
+                const scoreValue = Number(scan.riskScore) || 0;
+
+                const color = scoreValue >= 61 ||
+                    verdict.includes("potential danger") ||
+                    verdict.includes("potential phishing")
+                    ? "#ff5268"
+                    : "#ffb547";
+
+                appendText(
+                    row,
+                    "span",
+                    "type-pill" +
+                    (String(scan.type).toUpperCase() === "EMAIL" ? " email" : ""),
+                    scan.type || "URL"
+                );
+
+                const main = document.createElement("div");
+                main.className = "activity-main";
+
+                appendText(
+                    main,
+                    "strong",
+                    "",
+                    scan.target || scan.subject || scan.url || "Scan record"
+                );
+
+                appendText(
+                    main,
+                    "span",
+                    "",
+                    (scan.result || "Suspicious") + " · " +
+                    (scan.scannedAt
+                        ? new Date(scan.scannedAt).toLocaleString()
+                        : "Date unavailable")
+                );
+
+                const score = appendText(
+                    row,
+                    "span",
+                    "activity-score",
+                    (scan.riskScore ?? "—") + "/100"
+                );
+
+                score.style.color = color;
+
+                row.append(main);
+                recent.append(row);
+            });
+        }
+
+    } catch (error) {
+        ["threatRiskChart", "threatOverview", "threatRecent"].forEach(id =>
+            makeEmpty(document.getElementById(id), error.message)
+        );
+
+        console.error("Threat dashboard error:", error);
+    }
+}
+
+document.getElementById("scannerScanButton").addEventListener("click",scanURL);document.getElementById("scannerUrlInput").addEventListener("keydown",event=>{if(event.key==="Enter")scanURL();});document.getElementById("emailScanButton").addEventListener("click",scanEmail);document.getElementById("historySearch").addEventListener("input",applyHistoryView);document.getElementById("clearHistoryButton").addEventListener("click",clearScanHistory);document.getElementById("exportHistoryButton").addEventListener("click",exportScanHistory);document.querySelectorAll(".filter-btn").forEach(button=>button.addEventListener("click",()=>filterScanHistory(button.dataset.filter,button)));
+
+// Show or hide password fields
+document.querySelectorAll(".password-toggle").forEach(button => {
+    button.addEventListener("click", function () {
+        const input = document.getElementById(
+            this.dataset.passwordTarget
+        );
+
+        if (!input) return;
+
+        const isPassword = input.type === "password";
+
+        input.type = isPassword ? "text" : "password";
+
+        this.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+
+        this.innerHTML = isPassword
+            ? `<svg viewBox="0 0 24 24" width="20" height="20"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                 <path d="M3 3l18 18"/>
+                 <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                 <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/>
+                 <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.8-.8"/>
+               </svg>`
+            : `<svg viewBox="0 0 24 24" width="20" height="20"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                 <circle cx="12" cy="12" r="3"/>
+               </svg>`;
+    });
+});
+
+
+</script>
+</body>
+</html>

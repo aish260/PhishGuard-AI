@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | PhishGuard AI</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #081321;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .register-box {
+            width: 340px;
+            padding: 35px;
+            background: #101f32;
+            border: 1px solid #263b52;
+            border-radius: 16px;
+        }
+        h1 { text-align: center; }
+        p { color: #a9bacd; text-align: center; }
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #344b63;
+            border-radius: 8px;
+            background: #081321;
+            color: white;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #20a879;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        a { color: #36c99b; text-decoration: none; }
+        .error { color: #ff7777; }
+    </style>
+</head>
+<body>
+<div class="register-box">
+    <h1>Create Account</h1>
+    <p>Join PhishGuard AI and protect your digital world.</p>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/register}" method="post">
+        <input type="text" name="fullName"
+               placeholder="Full Name" required>
+
+        <input type="email" name="email"
+               placeholder="Email Address" required>
+
+        <input type="password" name="password"
+               placeholder="Create Password"
+               minlength="8" required>
+
+        <input type="password" name="confirmPassword"
+               placeholder="Confirm Password"
+               minlength="8" required>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p>Already have an account?
+        <a th:href="@{/login}">Login</a>
+    </p>
+</div>
+</body>
+</html>
